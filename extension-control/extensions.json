@@ -1834,6 +1834,14 @@
                 "displayName": "Deep Diff Links"
             },
             "additionalInfo": "Deep Diff Links moved from oliviercado.deep-diff-links to netismic.difflinks. Uninstall the old extension and install netismic.difflinks."
+        },
+        "shipstatic.shipstatic": {
+            "disallowInstall": true,
+            "extension": {
+                "id": "shipstatic.ship-vscode",
+                "displayName": "Ship"
+            },
+            "additionalInfo": "ShipStatic's extension was renamed to shipstatic.ship-vscode, so it has the same ID on Open VSX and the Visual Studio Marketplace. Its commands are unchanged. Install shipstatic.ship-vscode, then set your token again if you had saved one."
         }
     },
     "migrateToPreRelease": {
