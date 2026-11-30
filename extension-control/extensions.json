@@ -1834,6 +1834,14 @@
                 "displayName": "Deep Diff Links"
             },
             "additionalInfo": "Deep Diff Links moved from oliviercado.deep-diff-links to netismic.difflinks. Uninstall the old extension and install netismic.difflinks."
+        },
+        "UpwindSecurity.vs-code-plugin": {
+            "disallowInstall": true,
+            "extension": {
+                "id": "UpwindSecurity.upwind-code-scanner",
+                "displayName": "Upwind Code Scanner"
+            },
+            "additionalInfo": "Upwind Code Scanner was renamed from UpwindSecurity.vs-code-plugin to UpwindSecurity.upwind-code-scanner so it has the same identity on Open VSX and the Visual Studio Marketplace. Uninstall the old extension, install UpwindSecurity.upwind-code-scanner, and run Upwind: Set Credentials again."
         }
     },
     "migrateToPreRelease": {
