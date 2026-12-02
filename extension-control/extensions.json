@@ -1834,6 +1834,14 @@
                 "displayName": "Deep Diff Links"
             },
             "additionalInfo": "Deep Diff Links moved from oliviercado.deep-diff-links to netismic.difflinks. Uninstall the old extension and install netismic.difflinks."
+        },
+        "teitelberg.aantje": {
+            "disallowInstall": false,
+            "extension": {
+                "id": "teitelberg.aantje-dev",
+                "displayName": "aantje-dev"
+            },
+            "additionalInfo": "aantje is published as teitelberg.aantje-dev from 0.3.1 on, because the Visual Studio Marketplace does not accept the name aantje. It is the same extension: uninstall teitelberg.aantje and install teitelberg.aantje-dev."
         }
     },
     "migrateToPreRelease": {
