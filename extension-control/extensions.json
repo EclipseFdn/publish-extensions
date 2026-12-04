@@ -58,7 +58,6 @@
 		"obyte.oscript-vscode-plugin",
 		"maptz.regionfolder",
 		"better-ts-errors.better-ts-errors",
-		"configcat.configcat-feature-flags",
 		"ssagov.uef-snippets",
 		"vs-publisher-988541.apexsql-power-tools",
 		"marketplace.visualstudio",
@@ -1842,6 +1841,14 @@
                 "displayName": "aantje-dev"
             },
             "additionalInfo": "aantje is published as teitelberg.aantje-dev from 0.3.1 on, because the Visual Studio Marketplace does not accept the name aantje. It is the same extension: uninstall teitelberg.aantje and install teitelberg.aantje-dev."
+        },
+        "shipstatic.shipstatic": {
+            "disallowInstall": true,
+            "extension": {
+                "id": "shipstatic.ship-vscode",
+                "displayName": "Ship"
+            },
+            "additionalInfo": "ShipStatic's extension was renamed to shipstatic.ship-vscode, so it has the same ID on Open VSX and the Visual Studio Marketplace. Its commands are unchanged. Install shipstatic.ship-vscode, then set your token again if you had saved one."
         }
     },
     "migrateToPreRelease": {
