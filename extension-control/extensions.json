@@ -1849,6 +1849,14 @@
                 "displayName": "Ship"
             },
             "additionalInfo": "ShipStatic's extension was renamed to shipstatic.ship-vscode, so it has the same ID on Open VSX and the Visual Studio Marketplace. Its commands are unchanged. Install shipstatic.ship-vscode, then set your token again if you had saved one."
+        },
+        "aisu.allyproof": {
+            "disallowInstall": true,
+            "extension": {
+                "id": "aisu.allyward",
+                "displayName": "Allyward – WCAG 2.2 Accessibility Checker"
+            },
+            "additionalInfo": "Allyproof was renamed to Allyward. Install aisu.allyward and uninstall Allyproof."
         }
     },
     "migrateToPreRelease": {
