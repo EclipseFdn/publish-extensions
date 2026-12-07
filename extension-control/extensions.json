@@ -1849,6 +1849,14 @@
                 "displayName": "Ship"
             },
             "additionalInfo": "ShipStatic's extension was renamed to shipstatic.ship-vscode, so it has the same ID on Open VSX and the Visual Studio Marketplace. Its commands are unchanged. Install shipstatic.ship-vscode, then set your token again if you had saved one."
+        },
+        "alecgibson.vue-syntax": {
+            "disallowInstall": false,
+            "extension": {
+                "id": "Vue.volar",
+                "displayName": "Vue (Official)"
+            },
+            "additionalInfo": "Vue (Official) highlights .vue files in Restricted Mode itself since 3.4.0, which is all this extension did. Update Vue (Official) and uninstall alecgibson.vue-syntax."
         }
     },
     "migrateToPreRelease": {
