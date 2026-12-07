@@ -11,10 +11,10 @@
 // @ts-check
 const ovsx = require("ovsx");
 const yauzl = require("yauzl-promise");
-const xml2js = require("xml2js");
 
 const { registryHost } = require("../lib/constants");
 const { duplicateTargets } = require("../lib/targets");
+const { readIdentity } = require("../lib/vsixManifest");
 
 /**
  *
@@ -63,7 +63,7 @@ async function readZip(packagePath, filter, unique) {
 /**
  *
  * @param {string} extensionFile
- * @returns {Promise<any|undefined>}
+ * @returns {Promise<Record<string, string>|undefined>}
  */
 async function readXmlManifest(extensionFile) {
     const fileName = "extension.vsixmanifest";
@@ -73,9 +73,7 @@ async function readXmlManifest(extensionFile) {
         return undefined;
     }
 
-    const xml = rawFile.toString("utf-8");
-    const parser = new xml2js.Parser();
-    return await parser.parseStringPromise(xml);
+    return await readIdentity(rawFile);
 }
 
 // @ts-check
@@ -99,10 +97,10 @@ module.exports = async (extensionId, extensionFiles) => {
     // platform it is for: Open VSX would take the first as the universal version and skip the rest as duplicates.
     const targets = [];
     for (const extensionFile of extensionFiles) {
-        const xmlManifest = await readXmlManifest(extensionFile).catch(() => undefined);
+        const identity = await readXmlManifest(extensionFile).catch(() => undefined);
         targets.push({
             file: extensionFile,
-            target: xmlManifest?.PackageManifest?.Metadata[0]?.Identity[0]["$"]?.TargetPlatform,
+            target: identity?.TargetPlatform,
         });
     }
     const duplicates = duplicateTargets(targets);
@@ -114,22 +112,22 @@ module.exports = async (extensionId, extensionFiles) => {
         );
     }
     for (const extensionFile of extensionFiles) {
-        let xmlManifest = undefined;
+        let identity = undefined;
 
         try {
-            xmlManifest = await readXmlManifest(extensionFile);
+            identity = await readXmlManifest(extensionFile);
         } catch (error) {
             errors.push(`Manifest could not be read: ${error.message}`);
             continue;
         }
 
-        const publisher = xmlManifest?.PackageManifest?.Metadata[0]?.Identity[0]["$"]?.Publisher;
+        const publisher = identity?.Publisher;
         if (publisher.toLowerCase() !== namespace.toLowerCase()
         ) {
             errors.push(`Namespace name mismatch. Expected ${namespace}, but found ${publisher}`);
             continue;
         }
-        const extensionName = xmlManifest?.PackageManifest?.Metadata[0]?.Identity[0]["$"]?.Id;
+        const extensionName = identity?.Id;
         if (extensionName.toLowerCase() !== extension.toLowerCase()) {
             errors.push(`Extension name mismatch. Expected ${extension}, but found ${extensionName}`);
             continue;
