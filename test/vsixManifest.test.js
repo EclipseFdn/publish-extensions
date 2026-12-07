@@ -58,6 +58,19 @@ test("a declaration the guard cannot parse is refused", async () => {
     }
 });
 
+test("a declaration that is not at the start is refused", async () => {
+    const declaration = '<?xml version="1.0" encoding="ISO-8859-1"?>';
+    for (const xml of [
+        `\n${declaration}${body}`,
+        `<!-- comment -->${declaration}${body}`,
+        `<?xml version="1.0" encoding="utf-8"?>${declaration}${body}`,
+        `<?xml version="1.0" encoding="utf-8"?>${body.replace("<Metadata>", `<Metadata>${declaration}`)}`,
+        `<?XML version="1.0" encoding="ISO-8859-1"?>${body}`,
+    ]) {
+        await assert.rejects(readIdentity(Buffer.from(xml, "utf-8")), /XML declaration that is not at its start/);
+    }
+});
+
 test("a manifest with more than one Metadata or Identity element is refused", async () => {
     for (const xml of [
         '<PackageManifest><Metadata><Identity Publisher="a" Id="b"/><Identity Publisher="c" Id="d"/></Metadata></PackageManifest>',
