@@ -1849,6 +1849,14 @@
                 "displayName": "Ship"
             },
             "additionalInfo": "ShipStatic's extension was renamed to shipstatic.ship-vscode, so it has the same ID on Open VSX and the Visual Studio Marketplace. Its commands are unchanged. Install shipstatic.ship-vscode, then set your token again if you had saved one."
+        },
+        "JetBrains.jetbrains-ai-assistant": {
+            "disallowInstall": false,
+            "extension": {
+                "id": "JetBrains.jetbrains-ai-assistant",
+                "displayName": "AI Assistant by JetBrains"
+            },
+            "additionalInfo": "JetBrains AI Assistant for VS Code has been discontinued. Active JetBrains AI subscribers can still use the service in supported environments. Learn more at https://jetbrains.com/ai."
         }
     },
     "migrateToPreRelease": {
