@@ -1857,6 +1857,14 @@
                 "displayName": "Vue (Official)"
             },
             "additionalInfo": "Vue (Official) highlights .vue files in Restricted Mode itself since 3.4.0, which is all this extension did. Update Vue (Official) and uninstall alecgibson.vue-syntax."
+        },
+        "sitarist.agent-review": {
+            "disallowInstall": true,
+            "extension": {
+                "id": "sitarist.agent-viewer",
+                "displayName": "Agent Viewer"
+            },
+            "additionalInfo": "Agent Review was renamed to Agent Viewer and is now published as sitarist.agent-viewer by the same publisher. Install sitarist.agent-viewer and uninstall sitarist.agent-review: on first run Agent Viewer moves your recorded sessions and copies your settings over."
         }
     },
     "migrateToPreRelease": {
