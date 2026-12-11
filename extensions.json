@@ -940,16 +940,18 @@
   "ms-python.vscode-python-envs": {
     "repository": "https://github.com/microsoft/vscode-python-environments",
     "custom": [
-      "git clone --depth=1 https://github.com/microsoft/python-environment-tools ../python-environment-tools",
-      "rustup target add \"${CARGO_TARGET}\"",
-      "cargo build --release --package pet --manifest-path ../python-environment-tools/Cargo.toml --target \"${CARGO_TARGET}\"",
-      "mkdir -p python-env-tools/bin && for f in pet pet.exe; do if [ -f \"../python-environment-tools/target/${CARGO_TARGET}/release/$f\" ]; then cp \"../python-environment-tools/target/${CARGO_TARGET}/release/$f\" python-env-tools/bin/; fi; done",
+      "[ -z \"${CARGO_TARGET}\" ] || git clone --depth=1 https://github.com/microsoft/python-environment-tools ../python-environment-tools",
+      "[ -z \"${CARGO_TARGET}\" ] || rustup target add \"${CARGO_TARGET}\"",
+      "[ -z \"${CARGO_TARGET}\" ] || cargo build --release --package pet --manifest-path ../python-environment-tools/Cargo.toml --target \"${CARGO_TARGET}\"",
+      "[ -z \"${CARGO_TARGET}\" ] || { mkdir -p python-env-tools/bin && for f in pet pet.exe; do if [ -f \"../python-environment-tools/target/${CARGO_TARGET}/release/$f\" ]; then cp \"../python-environment-tools/target/${CARGO_TARGET}/release/$f\" python-env-tools/bin/; fi; done; }",
       "npm ci --prefer-offline",
-      "npm run vsce-package -- --target \"${EXTENSION_TARGET}\"",
-      "mv ms-python-envs{,-\"${EXTENSION_TARGET}\"}-insiders.vsix"
+      "npm run vsce-package -- ${EXTENSION_TARGET:+--target \"${EXTENSION_TARGET}\"}",
+      "[ -z \"${EXTENSION_TARGET}\" ] || mv ms-python-envs{,-\"${EXTENSION_TARGET}\"}-insiders.vsix"
     ],
+    "extensionFile": "ms-python-envs-insiders.vsix",
     "timeout": 30,
     "target": {
+      "universal": true,
       "linux-x64": {
         "env": {
           "CARGO_TARGET": "x86_64-unknown-linux-musl"
