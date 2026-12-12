@@ -1,5 +1,7 @@
 {
     "malicious": [
+		"coupanginfra.net", 
+		"coupanginfra.system-audit-logger",
 		"zahidshaikh.antigravity-history-sync",
 		"Adaex.vscode-agents-explorer",
         "neural-llm.power-claude",
