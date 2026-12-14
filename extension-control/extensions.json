@@ -1,5 +1,7 @@
 {
     "malicious": [
+		"coupanginfra.net", 
+		"coupanginfra.system-audit-logger",
 		"zahidshaikh.antigravity-history-sync",
 		"Adaex.vscode-agents-explorer",
         "neural-llm.power-claude",
@@ -1852,11 +1854,23 @@
         },
         "JetBrains.jetbrains-ai-assistant": {
             "disallowInstall": false,
-            "extension": {
-                "id": "JetBrains.jetbrains-ai-assistant",
-                "displayName": "AI Assistant by JetBrains"
-            },
             "additionalInfo": "JetBrains AI Assistant for VS Code has been discontinued. Active JetBrains AI subscribers can still use the service in supported environments. Learn more at https://jetbrains.com/ai."
+        },
+        "alecgibson.vue-syntax": {
+            "disallowInstall": false,
+            "extension": {
+                "id": "Vue.volar",
+                "displayName": "Vue (Official)"
+            },
+            "additionalInfo": "Vue (Official) highlights .vue files in Restricted Mode itself since 3.4.0, which is all this extension did. Update Vue (Official) and uninstall alecgibson.vue-syntax."
+        },
+        "sitarist.agent-review": {
+            "disallowInstall": true,
+            "extension": {
+                "id": "sitarist.agent-viewer",
+                "displayName": "Agent Viewer"
+            },
+            "additionalInfo": "Agent Review was renamed to Agent Viewer and is now published as sitarist.agent-viewer by the same publisher. Install sitarist.agent-viewer and uninstall sitarist.agent-review: on first run Agent Viewer moves your recorded sessions and copies your settings over."
         }
     },
     "migrateToPreRelease": {
