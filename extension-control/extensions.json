@@ -1465,13 +1465,6 @@
         "kleinesfilmroellchen.serenity-dsl-syntaxhighlight": {
             "disallowInstall": true
         },
-        "Boundary.baml-extension-preview": {
-            "disallowInstall": true,
-            "extension": {
-                "id": "Boundary.baml-extension",
-                "displayName": "BAML"
-            }
-        },
         "lifeart.vscode-ember-unstable": {
             "disallowInstall": true,
             "extension": {
