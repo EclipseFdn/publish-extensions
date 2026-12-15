@@ -14,7 +14,14 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 
-const { buildLegs, isSelected, duplicateTargets, platformOf, universalTarget } = require("../lib/targets");
+const {
+    buildLegs,
+    isSelected,
+    duplicateTargets,
+    platformOf,
+    universalTarget,
+    takesUniversal,
+} = require("../lib/targets");
 
 /** @returns {any} */
 const publishContext = (/** @type {object} */ extra = {}) => ({ target: "", ...extra });
@@ -90,4 +97,26 @@ test("the universal target is built without a platform, next to the platform-spe
     ]);
     assert.equal(isSelected("universal", "universal"), true);
     assert.equal(isSelected("linux-x64", "universal"), false);
+});
+
+test("the universal release asset is the one named like a universal vsce package, not the first without a target", () => {
+    // The assets of microsoft/vscode-mssql releases, none of which declares a target in its manifest.
+    const assets = ["linux-arm64", "linux-x64", "osx-arm64", "osx", "win-arm64", "win-x64"].map(
+        (platform) => `/tmp/download/mssql-1.48.1-${platform}.vsix`,
+    );
+    assets.push("/tmp/download/mssql-1.48.1.vsix");
+    const manifest = { name: "mssql", version: "1.48.1" };
+
+    /** @type {string | undefined} */
+    let universal;
+    for (const file of assets) {
+        if (takesUniversal(universal, file, manifest)) universal = file;
+    }
+    assert.equal(universal, "/tmp/download/mssql-1.48.1.vsix");
+
+    assert.equal(takesUniversal(undefined, "/tmp/download/other.vsix", manifest), true);
+    assert.equal(
+        takesUniversal("/tmp/download/mssql-1.48.1.vsix", "/tmp/download/mssql-1.48.1-osx.vsix", manifest),
+        false,
+    );
 });
