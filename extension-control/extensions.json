@@ -1846,6 +1846,14 @@
         "kaptainmicila.gzdoom-zscript": {
             "disallowInstall": false,
             "additionalInfo": "The GZDoom ZScript extension has been deprecated, marking the UZDoom VSCode as its successor. Please, consider checking out the successor's page: https://github.com/UZDoom/UZDoom-VSCode"
+        },
+        "AzuraLight.midnight-erd": {
+            "disallowInstall": true,
+            "extension": {
+                "id": "AzuraLight.crowfoot",
+                "displayName": "Crowfoot — ERD from SQL"
+            },
+            "additionalInfo": "Midnight ERD was rewritten and renamed to Crowfoot, published as AzuraLight.crowfoot by the same publisher. Install AzuraLight.crowfoot and uninstall AzuraLight.midnight-erd."
         }
     },
     "migrateToPreRelease": {
