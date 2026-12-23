@@ -1828,6 +1828,10 @@
             "disallowInstall": false,
             "additionalInfo": "JetBrains AI Assistant for VS Code has been discontinued. Active JetBrains AI subscribers can still use the service in supported environments. Learn more at https://jetbrains.com/ai."
         },
+        "grgrwlkr.claude-dashboard": {
+            "disallowInstall": false,
+            "additionalInfo": "Project frozen. Development is on hold because my Claude account was banned. No further updates are planned."
+        },
         "alecgibson.vue-syntax": {
             "disallowInstall": false,
             "extension": {
