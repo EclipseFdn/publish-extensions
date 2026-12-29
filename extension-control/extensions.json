@@ -707,8 +707,8 @@
         "Equinusocio.vsc-material-theme",
         "Equinusocio.vsc-material-theme-icons",
         "498.pythonformat",
-        "prada555.Theme-Acai-ported-1.0.0",
-        "prada555.Theme-Active4D-ported-1.0.0",
+        "prada555.Theme-Acai-ported",
+        "prada555.Theme-Active4D-ported",
         "AllenBarry.Solid",
         "nomiFoundation.hardhat-solidity-pack",
         "vuejs.node-snippets",
@@ -1592,11 +1592,7 @@
             }
         },
         "acunniffe.cursor-git-ai": {
-            "disallowInstall": true,
-            "extension": {
-                "id": "cursorGitAi",
-                "displayName": "git-ai for Cursor"
-            }
+            "disallowInstall": true
         },
         "erral.erral-zcmlLanguageConfiguration": true,
         "hirosystems.clarity-lsp": {
@@ -1666,10 +1662,10 @@
             },
             "additionalInfo": "The name change was required on the VS Code marketplace, to avoid a name conflict with the previously published clang-format extensions."
         },
-        "github-workflow-updater/github-workflow-updater": {
+        "github-workflow-updater.github-workflow-updater": {
             "disallowInstall": true,
             "extension": {
-                "id": "OWASP-github-workflow-updater/github-workflow-updater",
+                "id": "OWASP-github-workflow-updater.github-workflow-updater",
                 "displayName": "GitHub Workflow Updater"
             },
             "additionalInfo": "This project has been donated to OWASP, and is now maintained at https://github.com/OWASP/GitHub-Workflow-Updater-Extension"
