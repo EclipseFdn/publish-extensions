@@ -449,6 +449,9 @@
   "influrium.haxe-jsx": {
     "repository": "https://github.com/influrium/vscode-haxe-jsx"
   },
+  "intel-corporation.vtune-lite": {
+    "repository": "https://github.com/intel/vscode-vtune-lite"
+  },  
   "iocave.customize-ui": {
     "repository": "https://github.com/iocave/customize-ui"
   },
