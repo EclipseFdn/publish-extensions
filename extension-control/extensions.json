@@ -1847,6 +1847,14 @@
         "kaptainmicila.gzdoom-zscript": {
             "disallowInstall": false,
             "additionalInfo": "The GZDoom ZScript extension has been deprecated, marking the UZDoom VSCode as its successor. Please, consider checking out the successor's page: https://github.com/UZDoom/UZDoom-VSCode"
+        },
+        "h-taek.agentbridge": {
+            "disallowInstall": false,
+            "extension": {
+                "id": "h-taek.ergane",
+                "displayName": "Ergane"
+            },
+            "additionalInfo": "AgentBridge is now Ergane. Update AgentBridge or install Ergane, then reload all windows. Your sessions, records, memory, and settings move over on first start."
         }
     },
     "migrateToPreRelease": {
