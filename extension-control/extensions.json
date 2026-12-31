@@ -991,6 +991,7 @@
         }
     ],
     "deprecated": {
+        "redpeak-software.canarycell-mcp-security-linter": {"disallowInstall": false},
         "devsense-team.devsense": {
             "disallowInstall": true,
             "extension": {
