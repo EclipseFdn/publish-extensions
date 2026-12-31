@@ -991,6 +991,14 @@
         }
     ],
     "deprecated": {
+        "heliomarpm.codelens-ai": {
+            "disallowInstall": true,
+            "extension": {
+                "id": "heliomarpm.codelens-ia",
+                "displayName": "CodeLens IA"
+            },
+            "additionalInfo": "The extension was renamed to heliomarpm.codelens-ia (CodeLens IA), so that it has the same identity on Open VSX and the Visual Studio Marketplace, where the name codelens-ai was already taken by another publisher. Its settings (codelensAi.*) and commands are unchanged."
+        },
         "devsense-team.devsense": {
             "disallowInstall": true,
             "extension": {
